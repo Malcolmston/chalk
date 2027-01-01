@@ -11,7 +11,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/malcolmston/chalk"
+	"goported.com/chalk"
 )
 
 // defaultFrameDelay is used for a GIF frame that declares no delay, matching the

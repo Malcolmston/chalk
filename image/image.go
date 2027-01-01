@@ -50,7 +50,7 @@ import (
 	_ "image/jpeg"
 	_ "image/png"
 
-	"github.com/malcolmston/chalk"
+	"goported.com/chalk"
 	"golang.org/x/term"
 )
 

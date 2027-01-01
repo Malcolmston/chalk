@@ -3,7 +3,7 @@ package chalk_test
 import (
 	"fmt"
 
-	"github.com/malcolmston/chalk"
+	"goported.com/chalk"
 )
 
 // ExampleStyle demonstrates the fluent styling API end to end. It pins the

@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/malcolmston/chalk/prompts"
+	"goported.com/chalk/prompts"
 )
 
 // ExampleInput demonstrates driving a text prompt non-interactively. Instead of

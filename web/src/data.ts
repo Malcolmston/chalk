@@ -11,7 +11,7 @@ export const NODE_ACCENT = '#8cc84b';
 export const LIBS: Lib[] = [
   {
     id:"chalk", name:"chalk", icon:'<i class="fa-solid fa-palette"></i>', accent:"#ffa657",
-    pkg:"github.com/malcolmston/chalk", node:"chalk",
+    pkg:"goported.com/chalk", node:"chalk",
     repo:"https://github.com/malcolmston/chalk", docs:"https://malcolmston.github.io/chalk/",
     tagline:"Terminal string styling done right — chainable, immutable ANSI colour.",
     blurb:"A Go port of Node's chalk: expressive, chainable, immutable terminal styling across 16 / 256 / "+
@@ -37,7 +37,7 @@ console.log(chalk.red.bold('error!'))
 console.log(chalk.green('ok'))
 console.log(chalk.hex('#ff8800').underline('orange'))`,
     go_code:
-`import "github.com/malcolmston/chalk"
+`import "goported.com/chalk"
 
 fmt.Println(chalk.New().Red().Bold().Sprint("error!"))
 fmt.Println(chalk.Green("ok"))
@@ -56,7 +56,7 @@ fmt.Println(chalk.VisibleLength(warn.Sprint("careful!")))   <span class="tok-c">
   },
   {
     id:"prompts", name:"chalk/prompts", icon:'<i class="fa-solid fa-terminal"></i>', accent:"#7ee787",
-    pkg:"github.com/malcolmston/chalk/prompts", node:"inquirer",
+    pkg:"goported.com/chalk/prompts", node:"inquirer",
     repo:"https://github.com/malcolmston/chalk", docs:"https://malcolmston.github.io/chalk/",
     tagline:"Interactive terminal prompts — inquirer, ported to Go.",
     blurb:"Interactive command-line prompts in the spirit of Node's inquirer / @inquirer/prompts, styled with "+
@@ -84,7 +84,7 @@ const color = await select({
   choices: [{ name: 'Red' }, { name: 'Green' }, { name: 'Blue' }],
 })`,
     go_code:
-`import "github.com/malcolmston/chalk/prompts"
+`import "goported.com/chalk/prompts"
 
 name, _ := prompts.Input(prompts.InputConfig{Message: "Your name?"})
 ok, _ := prompts.Confirm(prompts.ConfirmConfig{Message: "Proceed?"})
@@ -116,7 +116,7 @@ if errors.Is(err, prompts.ErrCanceled) {
   },
   {
     id:"figlet", name:"chalk/figlet", icon:'<i class="fa-solid fa-font"></i>', accent:"#d2a8ff",
-    pkg:"github.com/malcolmston/chalk/figlet", node:"figlet",
+    pkg:"goported.com/chalk/figlet", node:"figlet",
     repo:"https://github.com/malcolmston/chalk", docs:"https://malcolmston.github.io/chalk/",
     tagline:"ASCII-art banners from FIGfont — 1,027 fonts bundled in.",
     blurb:"A Go port of the classic figlet / Node figlet library: render text as FIGfont ASCII art. It bundles "+
@@ -138,7 +138,7 @@ if errors.Is(err, prompts.ErrCanceled) {
 console.log(figlet.textSync('Hello'))
 console.log(figlet.textSync('GO', { font: 'Standard' }))`,
     go_code:
-`import "github.com/malcolmston/chalk/figlet"
+`import "goported.com/chalk/figlet"
 
 fmt.Println(figlet.Render("Hello"))
 banner, _ := figlet.RenderFont("standard", "GO")

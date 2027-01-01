@@ -1,6 +1,6 @@
 # prompts — provides interactive terminal prompts
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/malcolmston/chalk/prompts.svg)](https://pkg.go.dev/github.com/malcolmston/chalk/prompts)
+[![Go Reference](https://pkg.go.dev/badge/goported.com/chalk/prompts.svg)](https://pkg.go.dev/goported.com/chalk/prompts)
 [![Parity](https://img.shields.io/badge/parity-100%25-brightgreen)](https://github.com/malcolmston/go/tree/main/parity/chalk/nested/prompts)
 
 Package prompts provides interactive terminal prompts, a Go port of Node's
@@ -20,11 +20,11 @@ so the API stays flat and there is no shared prompt object to construct first.
 ## Install
 
 ```sh
-go get github.com/malcolmston/chalk@v0.5.0
+go get goported.com/chalk@v0.7.0
 ```
 
 ```go
-import "github.com/malcolmston/chalk/prompts"
+import "goported.com/chalk/prompts"
 ```
 
 ## Usage
@@ -91,7 +91,7 @@ true
 `ErrCanceled`
 
 Full signatures, doc comments and every runnable example are on
-[pkg.go.dev](https://pkg.go.dev/github.com/malcolmston/chalk/prompts).
+[pkg.go.dev](https://pkg.go.dev/goported.com/chalk/prompts).
 
 ## Measured parity
 
@@ -117,6 +117,6 @@ module-wide [`API-DEVIATIONS.md`](../API-DEVIATIONS.md).
 
 ## License
 
-MIT, as part of [`github.com/malcolmston/chalk`](..).
+MIT, as part of [`goported.com/chalk`](..).
 An independent re-implementation, not affiliated with or endorsed by the
 original project.

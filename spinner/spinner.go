@@ -46,7 +46,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/malcolmston/chalk"
+	"goported.com/chalk"
 	"golang.org/x/term"
 )
 

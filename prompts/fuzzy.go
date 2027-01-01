@@ -10,7 +10,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/malcolmston/chalk"
+	"goported.com/chalk"
 	"golang.org/x/term"
 )
 

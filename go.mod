@@ -1,4 +1,4 @@
-module github.com/malcolmston/chalk
+module goported.com/chalk
 
 go 1.23
 

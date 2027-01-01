@@ -6,8 +6,8 @@ import (
 	stdimage "image"
 	"image/color"
 
-	"github.com/malcolmston/chalk"
-	chalkimage "github.com/malcolmston/chalk/image"
+	"goported.com/chalk"
+	chalkimage "goported.com/chalk/image"
 )
 
 // checkers builds a small checkerboard to render.

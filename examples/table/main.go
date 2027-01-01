@@ -21,7 +21,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/malcolmston/chalk"
+	"goported.com/chalk"
 )
 
 // row is one line of the table.

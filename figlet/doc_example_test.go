@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/malcolmston/chalk/figlet"
+	"goported.com/chalk/figlet"
 )
 
 // ExampleRender demonstrates rendering a word as an ASCII-art banner with the

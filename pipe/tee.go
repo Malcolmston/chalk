@@ -7,7 +7,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/malcolmston/chalk"
+	"goported.com/chalk"
 )
 
 // TeeConfig configures [NewTee].

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/malcolmston/chalk"
+	"goported.com/chalk"
 )
 
 // --- ParseFont error paths ---------------------------------------------------

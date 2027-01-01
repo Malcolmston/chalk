@@ -4,9 +4,9 @@ package main
 import (
 	"fmt"
 
-	"github.com/malcolmston/chalk"
-	"github.com/malcolmston/chalk/figlet"
-	"github.com/malcolmston/chalk/prompts"
+	"goported.com/chalk"
+	"goported.com/chalk/figlet"
+	"goported.com/chalk/prompts"
 )
 
 func main() {

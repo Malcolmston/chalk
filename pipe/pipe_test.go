@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/malcolmston/chalk"
+	"goported.com/chalk"
 )
 
 // colorEnvVars are every variable that can change a color decision. Tests clear

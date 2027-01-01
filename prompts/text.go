@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/malcolmston/chalk"
+	"goported.com/chalk"
 )
 
 // InputConfig configures Input.

@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/malcolmston/chalk"
+	"goported.com/chalk"
 )
 
 // syncWriter is a buffer that is safe to read while the player goroutine writes,

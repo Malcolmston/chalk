@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/malcolmston/chalk"
+	"goported.com/chalk"
 )
 
 // syncBuf is a Writer safe to read while a spinner goroutine writes to it. The

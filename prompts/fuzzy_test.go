@@ -9,7 +9,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/malcolmston/chalk"
+	"goported.com/chalk"
 )
 
 // names is shorthand for the candidate order a rank produced.

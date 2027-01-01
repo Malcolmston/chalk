@@ -1,6 +1,6 @@
 # figlet — renders text as ASCII-art banners using FIGfont
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/malcolmston/chalk/figlet.svg)](https://pkg.go.dev/github.com/malcolmston/chalk/figlet)
+[![Go Reference](https://pkg.go.dev/badge/goported.com/chalk/figlet.svg)](https://pkg.go.dev/goported.com/chalk/figlet)
 [![Parity](https://img.shields.io/badge/parity-100%25-brightgreen)](https://github.com/malcolmston/go/tree/main/parity/chalk/nested/figlet)
 
 Package figlet renders text as ASCII-art banners using FIGfont, a Go port of
@@ -20,11 +20,11 @@ the sibling chalk package.
 ## Install
 
 ```sh
-go get github.com/malcolmston/chalk@v0.5.0
+go get goported.com/chalk@v0.7.0
 ```
 
 ```go
-import "github.com/malcolmston/chalk/figlet"
+import "goported.com/chalk/figlet"
 ```
 
 ## Usage
@@ -95,7 +95,7 @@ f := figlet.BuiltinFont()
 `LayoutKerning`, `LayoutSmush`, `MaxFontBytes`, `MaxFontHeight`
 
 Full signatures, doc comments and every runnable example are on
-[pkg.go.dev](https://pkg.go.dev/github.com/malcolmston/chalk/figlet).
+[pkg.go.dev](https://pkg.go.dev/goported.com/chalk/figlet).
 
 ## Measured parity
 
@@ -121,6 +121,6 @@ module-wide [`API-DEVIATIONS.md`](../API-DEVIATIONS.md).
 
 ## License
 
-MIT, as part of [`github.com/malcolmston/chalk`](..).
+MIT, as part of [`goported.com/chalk`](..).
 An independent re-implementation, not affiliated with or endorsed by the
 original project.

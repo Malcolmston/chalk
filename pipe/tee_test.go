@@ -9,7 +9,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/malcolmston/chalk"
+	"goported.com/chalk"
 )
 
 // levelPtr is a helper for TeeConfig.Level, whose nil-versus-set distinction is

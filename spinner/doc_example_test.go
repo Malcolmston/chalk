@@ -6,7 +6,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/malcolmston/chalk/spinner"
+	"goported.com/chalk/spinner"
 )
 
 // Example shows the shape a program uses: build a spinner, start it, update the

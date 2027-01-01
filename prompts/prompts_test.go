@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/malcolmston/chalk"
+	"goported.com/chalk"
 )
 
 func init() { chalk.SetLevel(chalk.LevelNone) } // deterministic, unstyled output

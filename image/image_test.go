@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/malcolmston/chalk"
+	"goported.com/chalk"
 )
 
 // swatch builds a tiny opaque test image from a row-major list of colors, so no

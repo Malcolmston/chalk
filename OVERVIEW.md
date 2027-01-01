@@ -6,10 +6,10 @@ ASCII-art **banners** (*figlet*), and interactive **prompts** (*inquirer*). It
 depends only on the standard library plus `golang.org/x/term`, and compiles into
 one static binary.
 
-- `github.com/malcolmston/chalk` — chainable ANSI colors and styles.
-- `github.com/malcolmston/chalk/figlet` — FIGfont banner rendering, 1000+ fonts,
+- `goported.com/chalk` — chainable ANSI colors and styles.
+- `goported.com/chalk/figlet` — FIGfont banner rendering, 1000+ fonts,
   gradients and rainbow coloring.
-- `github.com/malcolmston/chalk/prompts` — Input, Password, Confirm, Number,
+- `goported.com/chalk/prompts` — Input, Password, Confirm, Number,
   Select, MultiSelect.
 
 ---
@@ -133,7 +133,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/malcolmston/chalk"
+	"goported.com/chalk"
 )
 
 func main() {
@@ -154,7 +154,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/malcolmston/chalk/figlet"
+	"goported.com/chalk/figlet"
 )
 
 func main() {
@@ -177,7 +177,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/malcolmston/chalk/prompts"
+	"goported.com/chalk/prompts"
 )
 
 func main() {

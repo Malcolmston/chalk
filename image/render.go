@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/malcolmston/chalk"
+	"goported.com/chalk"
 )
 
 // halfBlock is U+2580 UPPER HALF BLOCK. Drawn with a foreground and a background

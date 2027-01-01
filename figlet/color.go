@@ -4,7 +4,7 @@ import (
 	"math"
 	"strings"
 
-	"github.com/malcolmston/chalk"
+	"goported.com/chalk"
 )
 
 // Gradient colors a rendered banner with a left-to-right color gradient from

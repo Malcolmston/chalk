@@ -5,10 +5,10 @@ import type { DocIndex } from 'go-ui';
 
 // A minimal DocIndex the stubbed fetch returns for DocsApp's doc.json request.
 const DOC_INDEX: DocIndex = {
-  module: 'github.com/malcolmston/chalk',
+  module: 'goported.com/chalk',
   packages: [
     {
-      importPath: 'github.com/malcolmston/chalk',
+      importPath: 'goported.com/chalk',
       name: 'chalk',
       synopsis: 'Package chalk is terminal string styling done right.',
       doc: 'Package chalk is terminal string styling done right.',

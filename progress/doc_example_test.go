@@ -7,7 +7,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/malcolmston/chalk/progress"
+	"goported.com/chalk/progress"
 )
 
 // ExampleNew renders a determinate bar without a terminal. The Config points Out

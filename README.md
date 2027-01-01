@@ -5,8 +5,8 @@
 [![Go Vuln](https://github.com/Malcolmston/chalk/actions/workflows/go-vuln.yml/badge.svg)](https://github.com/Malcolmston/chalk/actions/workflows/go-vuln.yml)
 [![Web Unit](https://github.com/Malcolmston/chalk/actions/workflows/web-unit.yml/badge.svg)](https://github.com/Malcolmston/chalk/actions/workflows/web-unit.yml)
 [![Web E2E](https://github.com/Malcolmston/chalk/actions/workflows/web-e2e.yml/badge.svg)](https://github.com/Malcolmston/chalk/actions/workflows/web-e2e.yml)
-[![Go Reference](https://pkg.go.dev/badge/github.com/malcolmston/chalk.svg)](https://pkg.go.dev/github.com/malcolmston/chalk)
-[![Go Report Card](https://goreportcard.com/badge/github.com/malcolmston/chalk)](https://goreportcard.com/report/github.com/malcolmston/chalk)
+[![Go Reference](https://pkg.go.dev/badge/github.com/malcolmston/chalk.svg)](https://pkg.go.dev/goported.com/chalk)
+[![Go Report Card](https://goreportcard.com/badge/goported.com/chalk)](https://goreportcard.com/report/goported.com/chalk)
 [![Go Version](https://img.shields.io/github/go-mod/go-version/Malcolmston/chalk)](go.mod)
 [![Release](https://img.shields.io/github/v/release/Malcolmston/chalk?sort=semver)](https://github.com/Malcolmston/chalk/releases)
 [![Last Commit](https://img.shields.io/github/last-commit/Malcolmston/chalk)](https://github.com/Malcolmston/chalk/commits)
@@ -30,7 +30,7 @@
   and that quietly stop animating when stdout is not a terminal.
 
 ```go
-import "github.com/malcolmston/chalk"
+import "goported.com/chalk"
 
 fmt.Println(chalk.New().Red().Bold().Sprint("error!"))
 fmt.Println(chalk.Green("ok"))
@@ -40,7 +40,7 @@ fmt.Println(chalk.New().Hex("#ff8800").Underline().Sprint("orange"))
 ## Install
 
 ```sh
-go get github.com/malcolmston/chalk
+go get goported.com/chalk
 ```
 
 ## Colors & styles
@@ -126,7 +126,7 @@ chalk.ResetDetection()               // re-detect from the environment
 Interactive prompts styled with chalk, in the spirit of inquirer:
 
 ```go
-import "github.com/malcolmston/chalk/prompts"
+import "goported.com/chalk/prompts"
 
 name, _ := prompts.Input(prompts.InputConfig{Message: "Name?", Default: "friend"})
 pw, _   := prompts.Password(prompts.PasswordConfig{Message: "Password:"})
@@ -223,7 +223,7 @@ A loader owns one line: it animates while work happens and resolves into a singl
 status line.
 
 ```go
-import "github.com/malcolmston/chalk/spinner"
+import "goported.com/chalk/spinner"
 
 s := spinner.New(spinner.Config{Text: "Building"}).Start()
 // ... work ...
@@ -260,7 +260,7 @@ safe from any goroutine; a double `Start` never starts a second animation, and
 ## Pipes & stream detection
 
 ```go
-import "github.com/malcolmston/chalk/pipe"
+import "goported.com/chalk/pipe"
 
 pipe.IsTerminal(os.Stdout)   // is this stream a TTY?
 pipe.IsPiped(os.Stdin)       // was data piped in?
@@ -313,7 +313,7 @@ deadline.
 ## Progress bars
 
 ```go
-import "github.com/malcolmston/chalk/progress"
+import "goported.com/chalk/progress"
 
 bar := progress.New(progress.Config{Total: int64(len(items))})
 for _, it := range items {
@@ -383,7 +383,7 @@ bar should carry a `{desc}`.
 ## Figlet
 
 ```go
-import "github.com/malcolmston/chalk/figlet"
+import "goported.com/chalk/figlet"
 
 fmt.Println(figlet.Render("Hello"))                       // built-in font
 fmt.Println(chalk.Cyan(figlet.Render("Colored!")))        // pipe through chalk
@@ -426,7 +426,7 @@ fmt.Println(figlet.RenderRainbow("Rainbow"))
 ## Images
 
 ```go
-import chalkimage "github.com/malcolmston/chalk/image"
+import chalkimage "goported.com/chalk/image"
 
 img, _ := chalkimage.Open("logo.png")            // PNG, JPEG and GIF (stdlib decoders)
 _ = chalkimage.Fprint(img, chalkimage.Config{Width: 40})

@@ -6,7 +6,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/malcolmston/chalk/figlet"
+	"goported.com/chalk/figlet"
 )
 
 func main() {
