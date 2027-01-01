@@ -13,7 +13,7 @@ import "math"
 
 // HexToRGB parses a hex color such as "#ff8800", "ff8800" or the shorthand
 // "#f80" and returns its red, green and blue channels (each 0–255). Invalid
-// input yields (0, 0, 0).
+// input without a three- or six-digit hexadecimal run yields (0, 0, 0).
 func HexToRGB(hex string) (r, g, b int) {
 	return parseHex(hex)
 }
@@ -54,8 +54,7 @@ func RGBToAnsi16(r, g, b int) int {
 // Ansi256ToAnsi16 reduces an xterm 256-color palette index to the nearest basic
 // 16-color SGR foreground code (30–37 or 90–97).
 func Ansi256ToAnsi16(n int) int {
-	r, g, b := ansi256ToRGB(n)
-	return rgbTo16(r, g, b)
+	return ansi256To16(n)
 }
 
 // RGBToHSL converts an RGB triple (0–255) to hue (0–360), saturation (0–100)

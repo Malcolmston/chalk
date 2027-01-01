@@ -119,6 +119,9 @@ func (s *Style) BgWhite() *Style { return s.with("47", "49") }
 // BgGray is an alias for BgBrightBlack.
 func (s *Style) BgGray() *Style { return s.BgBrightBlack() }
 
+// BgGrey is an alias for BgBrightBlack.
+func (s *Style) BgGrey() *Style { return s.BgBrightBlack() }
+
 // BgBrightBlack sets a bright black background.
 func (s *Style) BgBrightBlack() *Style { return s.with("100", "49") }
 
@@ -145,18 +148,15 @@ func (s *Style) BgBrightWhite() *Style { return s.with("107", "49") }
 
 // ---- 256-color and truecolor ------------------------------------------------
 
-// Ansi256 sets the foreground to a 256-palette color, degrading to the nearest
-// of the 16 basic colors on terminals that do not support the palette. The index
-// is clamped to 0–255. The downgrade is decided when the style renders, not when
-// Ansi256 is called, so the same Style follows a later [SetLevel] or
-// [Style.Level].
+// Ansi256 selects an explicit 256-palette foreground color at every positive
+// color level, matching Chalk. The index is clamped to the valid 0–255 range.
 func (s *Style) Ansi256(n int) *Style {
 	n = clampIndex(n)
 	return s.withDyn(func(l Level) string { return fg256(n, l) }, "39")
 }
 
-// BgAnsi256 sets the background to a 256-palette color (index clamped to 0–255),
-// degrading to the nearest basic color on limited terminals.
+// BgAnsi256 selects an explicit 256-palette background color at every positive
+// color level (with the index clamped to 0–255).
 func (s *Style) BgAnsi256(n int) *Style {
 	n = clampIndex(n)
 	return s.withDyn(func(l Level) string { return bg256(n, l) }, "49")
@@ -213,21 +213,9 @@ func bgRGB(r, g, b int, level Level) string {
 	}
 }
 
-func fg256(n int, level Level) string {
-	if level >= Level256 {
-		return "38;5;" + itoa(clampIndex(n))
-	}
-	r, g, b := ansi256ToRGB(n)
-	return itoa(rgbTo16(r, g, b))
-}
+func fg256(n int, _ Level) string { return "38;5;" + itoa(clampIndex(n)) }
 
-func bg256(n int, level Level) string {
-	if level >= Level256 {
-		return "48;5;" + itoa(clampIndex(n))
-	}
-	r, g, b := ansi256ToRGB(n)
-	return itoa(rgbTo16(r, g, b) + 10)
-}
+func bg256(n int, _ Level) string { return "48;5;" + itoa(clampIndex(n)) }
 
 // rgbTo256 maps a 24-bit color to the nearest xterm-256 palette index.
 func rgbTo256(r, g, b int) int {
@@ -251,16 +239,39 @@ func rgbTo256(r, g, b int) int {
 // rgbTo16 maps a 24-bit color to the nearest basic 16-color foreground code
 // (30–37 or 90–97).
 func rgbTo16(r, g, b int) int {
-	r, g, b = clamp(r), clamp(g), clamp(b)
-	value := int(math.Round(float64(max3(r, g, b)) / 255 * 2))
-	if value == 0 {
+	return ansi256To16(rgbTo256(r, g, b))
+}
+
+// ansi256To16 reduces palette coordinates to the corresponding basic ANSI
+// color. This intentionally uses cube coordinates (0–5), not the palette's
+// display-intensity approximations. Only full-scale brightness is bright.
+func ansi256To16(n int) int {
+	n = clampIndex(n)
+	if n < 8 {
+		return 30 + n
+	}
+	if n < 16 {
+		return 90 + n - 8
+	}
+	var r, g, b float64
+	if n >= 232 {
+		r = float64((n-232)*10+8) / 255
+		g, b = r, r
+	} else {
+		i := n - 16
+		r = float64(i/36) / 5
+		g = float64((i%36)/6) / 5
+		b = float64(i%6) / 5
+	}
+	brightness := math.Max(r, math.Max(g, b))
+	if brightness == 0 {
 		return 30
 	}
-	ansi := 30 + (bit(b)<<2 | bit(g)<<1 | bit(r))
-	if value == 2 {
-		ansi += 60
+	code := 30 + (int(math.Round(b))<<2 | int(math.Round(g))<<1 | int(math.Round(r)))
+	if brightness == 1 {
+		code += 60
 	}
-	return ansi
+	return code
 }
 
 // ansi256ToRGB converts an xterm-256 index back to an approximate RGB triple.
@@ -309,21 +320,34 @@ func ansi256ToRGB(n int) (int, int, int) {
 }
 
 func parseHex(hex string) (int, int, int) {
-	h := hex
-	if len(h) > 0 && h[0] == '#' {
-		h = h[1:]
+	// Chalk accepts the earliest contiguous run of either six or three hex
+	// digits, including shorthand and a prefix/suffix around the color.
+	isHex := func(c byte) bool {
+		return c >= '0' && c <= '9' || c >= 'A' && c <= 'F' || c >= 'a' && c <= 'f'
 	}
-	if len(h) == 3 { // shorthand like "f80"
-		h = string([]byte{h[0], h[0], h[1], h[1], h[2], h[2]})
+	for i := 0; i < len(hex); i++ {
+		if !isHex(hex[i]) {
+			continue
+		}
+		j := i
+		for j < len(hex) && j-i < 6 && isHex(hex[j]) {
+			j++
+		}
+		if j-i < 3 {
+			i = j - 1
+			continue
+		}
+		h := hex[i:j]
+		if len(h) != 6 {
+			h = string([]byte{h[0], h[0], h[1], h[1], h[2], h[2]})
+		}
+		v, err := strconv.ParseUint(h, 16, 32)
+		if err != nil {
+			return 0, 0, 0
+		}
+		return int(v>>16) & 0xff, int(v>>8) & 0xff, int(v) & 0xff
 	}
-	if len(h) != 6 {
-		return 0, 0, 0
-	}
-	v, err := strconv.ParseUint(h, 16, 32)
-	if err != nil {
-		return 0, 0, 0
-	}
-	return int(v>>16) & 0xff, int(v>>8) & 0xff, int(v) & 0xff
+	return 0, 0, 0
 }
 
 // clampIndex constrains a 256-color palette index to the valid 0–255 range.

@@ -17,11 +17,9 @@
 // — so a configured style is safe to store and share across goroutines.
 //
 // Internally a [Style] records a list of open/close SGR code pairs. At render
-// time each pair is emitted as an escape sequence of the form ESC[<codes>m
-// around the text, applying the innermost style first so that outer styles
-// re-assert themselves. When a piece of text already contains a matching close
-// code (from a nested style), chalk re-opens the outer style immediately after
-// it, mirroring the "style bleed" fix in Node chalk so nested colors survive.
+// time the opening codes are concatenated in chain order and the closing
+// codes in reverse order. Only closes that were present in the input text
+// trigger a reopen, not the closes subsequently added by this chain.
 // Foreground and background colors, the 16 basic and 16 bright ANSI colors, the
 // 256-color palette ([Style.Ansi256]), 24-bit truecolor ([Style.RGB]) and hex
 // strings ([Style.Hex]) are all supported.
@@ -30,10 +28,10 @@
 // is unset. Detection follows the same conventions as the Node ecosystem: the
 // [Level] is derived from NO_COLOR, FORCE_COLOR, the CI provider variables,
 // COLORTERM, TERM_PROGRAM and TERM, in the precedence documented on
-// [GetLevel] and [SetLevel] (and in full on the unexported detectLevel). Truecolor and 256-color requests degrade
-// gracefully down to the nearest color the terminal actually supports, so an
-// [Style.RGB] call still produces reasonable output on a 16-color terminal and
-// emits nothing at all when the level is [LevelNone]. Detection happens once and
+// [GetLevel] and [SetLevel] (and in full on the unexported detectLevel). RGB color requests degrade
+// to 256 or 16 colors based on the selected level, whereas an explicit
+// [Style.Ansi256] request preserves the palette index at any positive level.
+// Style codes are omitted when the level is [LevelNone]. Detection happens once and
 // is cached; [ResetDetection] forces a re-detect and [SetLevel] pins a fixed
 // level, which is the recommended way to get deterministic output in tests.
 //
@@ -135,61 +133,52 @@ func (s *Style) effectiveLevel() Level {
 	return currentLevel()
 }
 
-// render wraps text in this style's SGR codes (unless color is disabled),
-// handling nested styles by re-opening after any inner close code and closing
-// then re-opening the style around every line break.
-//
-// Two edge cases mirror Node chalk exactly. Empty input yields no escape codes
-// at all (chalk.red() === ”), so it is always safe to style a possibly-empty
-// value. And line breaks close the active style before each newline and re-open
-// it afterwards, so colors do not bleed across lines and each visual line is
-// styled independently; both LF ("\n") and CRLF ("\r\n") are handled, with the
-// carriage return preserved ahead of the closing code.
+// render wraps text in this style's SGR codes, repairing embedded style
+// closes and line breaks. Build the chain's complete open/close sequences
+// separately so its own closing codes never trigger spurious reopens.
 func (s *Style) render(text string) string {
 	level := s.effectiveLevel()
 	if s.visibleOnly && level == LevelNone {
 		return ""
 	}
-	if level == LevelNone || len(s.parts) == 0 {
+	if level == LevelNone || len(s.parts) == 0 || text == "" {
 		return text
 	}
-	// Empty input produces no escape codes, matching Node chalk.
-	if text == "" {
-		return ""
+	var open, close strings.Builder
+	for _, part := range s.parts {
+		open.WriteString(esc + part.openAt(level) + "m")
 	}
-	// Close and re-open the style around each line break so colors never bleed
-	// across lines (Node chalk's stringEncaseCRLFWithFirstIndex behavior).
-	if strings.IndexByte(text, '\n') >= 0 {
-		lines := strings.Split(text, "\n")
-		for i, line := range lines {
-			cr := ""
-			if strings.HasSuffix(line, "\r") {
-				line = line[:len(line)-1]
-				cr = "\r"
-			}
-			lines[i] = s.wrap(line, level) + cr
+	for i := len(s.parts) - 1; i >= 0; i-- {
+		part := s.parts[i]
+		closeSeq := esc + part.close + "m"
+		close.WriteString(closeSeq)
+		// Restore this style when the *input* contains a matching close.
+		if strings.Contains(text, closeSeq) {
+			text = strings.ReplaceAll(text, closeSeq, closeSeq+esc+part.openAt(level)+"m")
 		}
-		return strings.Join(lines, "\n")
 	}
-	return s.wrap(text, level)
+	opening, closing := open.String(), close.String()
+	if strings.IndexByte(text, '\n') >= 0 {
+		text = strings.NewReplacer("\r\n", closing+"\r\n"+opening, "\n", closing+"\n"+opening).Replace(text)
+	}
+	return opening + text + closing
 }
 
-// wrap encloses a single line (no newline) in this style's SGR codes, applying
-// the innermost pair first so outer styles re-assert after an inner reset. When
-// the line already contains one of this style's close codes (from a nested
-// style of the same type) the outer style is re-opened immediately after it so
-// nested colors survive — the "style bleed" fix from Node chalk.
-func (s *Style) wrap(text string, level Level) string {
-	for i := len(s.parts) - 1; i >= 0; i-- {
-		p := s.parts[i]
-		openSeq := esc + p.openAt(level) + "m"
-		closeSeq := esc + p.close + "m"
-		if strings.Contains(text, closeSeq) {
-			text = strings.ReplaceAll(text, closeSeq, closeSeq+openSeq)
-		}
-		text = openSeq + text + closeSeq
+// Apply renders operands separated by one space, following Chalk's scalar
+// argument-joining behavior. A single nil is rendered as "null"; nil among
+// multiple operands contributes an empty string. Sprint retains fmt.Sprint's
+// Go-native behavior for programs which already depend on it.
+func (s *Style) Apply(a ...any) string {
+	if len(a) == 1 && a[0] == nil {
+		return s.render("null")
 	}
-	return text
+	parts := make([]string, len(a))
+	for i, arg := range a {
+		if arg != nil {
+			parts[i] = fmt.Sprint(arg)
+		}
+	}
+	return s.render(strings.Join(parts, " "))
 }
 
 // Sprint styles the concatenation of its operands (like fmt.Sprint).

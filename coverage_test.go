@@ -144,17 +144,16 @@ func TestColorLevelResolvedAtRenderTime(t *testing.T) {
 	}
 }
 
-// TestAnsi256Downgrade forces basic color so Ansi256 must degrade through
-// ansi256ToRGB -> rgbTo16.
-func TestAnsi256Downgrade(t *testing.T) {
+// TestAnsi256PassThrough keeps explicit palette indices even at basic level.
+func TestAnsi256PassThrough(t *testing.T) {
 	SetLevel(LevelBasic)
 	defer SetLevel(LevelNone)
 
 	cases := []int{9, 15, 240, 200, 0}
 	for _, n := range cases {
 		got := New().Ansi256(n).Sprint("x")
-		if !strings.HasPrefix(got, esc) || !strings.HasSuffix(got, seq("39")) {
-			t.Errorf("Ansi256(%d) basic = %q", n, got)
+		if want := seq("38;5;"+itoa(n)) + "x" + seq("39"); got != want {
+			t.Errorf("Ansi256(%d) basic = %q, want %q", n, got, want)
 		}
 		if Strip(got) != "x" {
 			t.Errorf("Ansi256(%d) strip = %q", n, Strip(got))
@@ -239,10 +238,10 @@ func TestParseHexEdges(t *testing.T) {
 	}{
 		{"#ffffff", 255, 255, 255},
 		{"000000", 0, 0, 0},
-		{"#abc", 0xaa, 0xbb, 0xcc}, // shorthand with leading '#'
-		{"12", 0, 0, 0},            // wrong length -> zero
-		{"gggggg", 0, 0, 0},        // invalid hex digits -> zero
-		{"#12345", 0, 0, 0},        // 5 chars -> zero
+		{"#abc", 0xaa, 0xbb, 0xcc},   // shorthand with leading '#'
+		{"12", 0, 0, 0},              // wrong length -> zero
+		{"gggggg", 0, 0, 0},          // invalid hex digits -> zero
+		{"#12345", 0x11, 0x22, 0x33}, // upstream accepts the first three hex digits
 	}
 	for _, c := range cases {
 		r, g, b := parseHex(c.in)

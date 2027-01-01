@@ -70,6 +70,12 @@ func BgWhite(a ...any) string { return New().BgWhite().Sprint(a...) }
 // BgGray styles text on a gray (bright black) background.
 func BgGray(a ...any) string { return New().BgGray().Sprint(a...) }
 
+// BgGrey styles text on a gray background; alias of BgGray.
+func BgGrey(a ...any) string { return New().BgGrey().Sprint(a...) }
+
+// Grey styles text gray; alias of Gray.
+func Grey(a ...any) string { return New().Grey().Sprint(a...) }
+
 // ---- background truecolor / palette -----------------------------------------
 
 // BgRGB styles text on a 24-bit background color.

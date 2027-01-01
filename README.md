@@ -58,7 +58,12 @@ fmt.Println(c.Sprint("  hello  "))
 - **Colors**: `Black`…`White`, `Gray`, `BrightRed`…`BrightWhite`, and the `Bg*`
   equivalents.
 - **True/256 color**: `RGB(r,g,b)`, `Hex("#rrggbb")`, `Ansi256(n)`, and `Bg*`
-  variants. Colors degrade automatically to the terminal's capability.
+  variants. RGB and Hex degrade automatically to the terminal's capability; explicit
+  Ansi256 indices are preserved at every nonzero color level.
+- **Chalk argument joining**: use `Style.Apply` for space-joined scalar arguments
+  as in Chalk; `Sprint` retains Go's native formatting.
+- **Name inventory**: `ModifierNames()`, `ForegroundColorNames()`,
+  `BackgroundColorNames()`, `ColorNames()`.
 - **Shortcuts**: `chalk.Red("x")`, `chalk.Bold("y")`, `chalk.Hex("#f80", "z")`, …
 - **Utilities**: `chalk.Strip(s)` removes ANSI escape sequences;
   `chalk.VisibleLength(s)` counts visible runes; `chalk.VisibleWidth(s)` counts

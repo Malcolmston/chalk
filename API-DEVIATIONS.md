@@ -14,7 +14,8 @@ it is listed here with the reason.
 | Tagged template literals | — | No Go equivalent. |
 | `chalk.level` is per-instance | `SetLevel` / `GetLevel` are process-global; `Style.Level` pins one style | A package-level default plus an explicit per-style override covers the same ground. |
 | `strip-ansi`, `string-width` are separate packages | `Strip`, `VisibleLength`, `VisibleWidth`, `RuneWidth` | Standard-library-only: no dependency to add. |
-| `chalk.ansi256(263)` passes the index through | Clamped to 0–255 | Emitting an out-of-range SGR parameter is meaningless; clamping keeps `-1` from becoming bright white. |
+| `chalk.ansi256(263)` and `chalk.rgb(300, 0, 0)` pass out-of-range values through | Clamped to 0–255 | Avoid emitting invalid SGR parameters. Explicit 256 colors are otherwise passed through at all positive levels. |
+| `chalk.red('a', 'b')` joins operands with a space | `New().Red().Apply("a", "b")`; `Sprint` follows `fmt.Sprint` | The upstream scalar-joining behavior is available without breaking users of the existing Go formatting API. |
 
 Notes on semantics that do match, and are easy to get wrong:
 
